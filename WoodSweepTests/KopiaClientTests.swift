@@ -354,7 +354,7 @@ struct ProcessRunnerTests {
     }
 
     @Test("terminates a process that exceeds its deadline")
-    func boundsExecutionTime() async throws {
+    func boundsExecutionTime() async {
         let start = ContinuousClock.now
         await #expect(throws: ProcessRunner.Error.self) {
             try await ProcessRunner().run(
