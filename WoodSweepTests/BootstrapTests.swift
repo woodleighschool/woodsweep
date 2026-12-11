@@ -45,7 +45,7 @@ struct BootstrapTests {
     }
 
     @Test("a failed credential write never changes the server")
-    func stopsBeforeServerOnStoreFailure() async throws {
+    func stopsBeforeServerOnStoreFailure() async {
         let store = MemoryCredentialStore()
         store.writeError = TestError.storeUnavailable
         await #expect(throws: TestError.storeUnavailable) {
@@ -76,7 +76,7 @@ struct BootstrapTests {
     }
 
     @Test("a credential access failure stops enrollment without replacing it")
-    func stopsOnCredentialAccessFailure() async throws {
+    func stopsOnCredentialAccessFailure() async {
         let store = MemoryCredentialStore()
         store.readError = TestError.storeUnavailable
         await #expect(throws: TestError.storeUnavailable) {
@@ -88,7 +88,7 @@ struct BootstrapTests {
     }
 
     @Test("bootstrap requires root before reading or writing credentials")
-    func rejectsNonRoot() async throws {
+    func rejectsNonRoot() async {
         let store = MemoryCredentialStore()
         let command = BootstrapCommand(
             credentials: store,

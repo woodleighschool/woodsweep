@@ -43,8 +43,7 @@ nonisolated enum OfficeResetPolicy {
                     "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Startup.localized/Word"
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
                     extensions: ["dot", "dotx", "dotm"]
                 ),
             ]
@@ -64,8 +63,7 @@ nonisolated enum OfficeResetPolicy {
                     "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Startup.localized/Excel"
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
                     extensions: ["xlt", "xltx", "xltm"]
                 ),
             ]
@@ -87,13 +85,11 @@ nonisolated enum OfficeResetPolicy {
                     "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Startup.localized/PowerPoint"
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
                     extensions: ["pot", "potx", "potm"]
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Add-Ins",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Add-Ins",
                     extensions: ["ppam"]
                 ),
                 .removeItem(

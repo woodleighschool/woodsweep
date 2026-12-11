@@ -59,8 +59,7 @@ struct OfficeResetPolicyTests {
                 "Library/Group Containers/UBF8T346G9.Office/TemporaryItems"
             ),
             .removeFilesWithPrefix(
-                directory:
-                "Library/Group Containers/UBF8T346G9.Office",
+                directory: "Library/Group Containers/UBF8T346G9.Office",
                 prefix: "Microsoft Office ACL"
             ),
         ]
@@ -82,8 +81,7 @@ struct OfficeResetPolicyTests {
                     "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Startup.localized/Word"
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
                     extensions: ["dot", "dotx", "dotm"]
                 ),
             ],
@@ -106,8 +104,7 @@ struct OfficeResetPolicyTests {
                     "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Startup.localized/Excel"
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
                     extensions: ["xlt", "xltx", "xltm"]
                 ),
             ],
@@ -132,13 +129,11 @@ struct OfficeResetPolicyTests {
                     "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Startup.localized/PowerPoint"
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Templates.localized",
                     extensions: ["pot", "potx", "potm"]
                 ),
                 .removeFiles(
-                    directory:
-                    "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Add-Ins",
+                    directory: "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Add-Ins",
                     extensions: ["ppam"]
                 ),
                 .removeItem(
