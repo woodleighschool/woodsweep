@@ -5,7 +5,7 @@
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
 [![License](https://img.shields.io/github/license/woodleighschool/woodsweep)](https://github.com/woodleighschool/woodsweep/blob/main/LICENSE)
 
-Snapshots the current user’s home to a Kopia Repository Server, resets Word, Excel, and PowerPoint user state, then reconciles the home only after the snapshot succeeds.
+WoodSweep backs up macOS exam accounts to a Kopia server. After a successful snapshot, it resets Word, Excel and PowerPoint and cleans up the home folder.
 
 ## 🚀 Usage
 
@@ -95,15 +95,9 @@ mise run test
 mise run build
 ```
 
-A local Kopia server is available for development:
+The local Kopia server stores its data in `.local/kopia`.
 
 ```bash
 mise run dev-tls-trust
 mise run kopia-server
 ```
-
-It stores ignored state under `.local/kopia`, stays in the foreground, and does not run the app or exercise reset behaviour.
-
-## 📄 License
-
-Licensed under the [Apache License 2.0](LICENSE).

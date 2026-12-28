@@ -15,7 +15,7 @@ permissions: {}
 
 jobs:
   release:
-    name: macOS release
+    name: macOS Release
     runs-on: xcode-27
     timeout-minutes: 15
     permissions:
@@ -27,26 +27,26 @@ jobs:
       SCHEME: WoodSweep
 
     steps:
-      - name: Checkout release
+      - name: Checkout Release
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Import Developer ID Application certificate
+      - name: Import Application Certificate
         uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
         with:
           p12-file-base64: ${{ secrets.APPLE_DEVELOPER_ID_APPLICATION_P12_BASE64 }}
           p12-password: ${{ secrets.APPLE_DEVELOPER_ID_P12_PASSWORD }}
 
-      - name: Show Xcode version
+      - name: Xcode Version
         run: xcodebuild -version
 
-      - name: Validate release version
+      - name: Check Release Version
         run: |
           VERSION="${RELEASE_TAG#v}"
           grep -Fqx "MARKETING_VERSION = ${VERSION} // x-release-please-version" Config/Version.xcconfig
 
-      - name: Archive app
+      - name: Archive App
         run: |
           xcodebuild \
             -project "${PROJECT}" \
@@ -59,7 +59,7 @@ jobs:
             CODE_SIGN_IDENTITY="Developer ID Application" \
             archive
 
-      - name: Export app
+      - name: Export App
         run: |
           xcodebuild \
             -exportArchive \
@@ -67,7 +67,7 @@ jobs:
             -exportPath "${RUNNER_TEMP}/export" \
             -exportOptionsPlist Config/ExportOptions.plist
 
-      - name: Notarize app
+      - name: Notarize App
         uses: woodleighschool/.github/actions/apple-notarize@a85ca6bcf210fe5e22e50da1d832f211c2b44605 # apple-notarize-v2.0.0
         with:
           product-path: ${{ runner.temp }}/export/${{ env.APP_NAME }}.app
@@ -75,7 +75,7 @@ jobs:
           api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
           api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
 
-      - name: Verify app
+      - name: Verify App
         run: |
           APP_PATH="${RUNNER_TEMP}/export/${APP_NAME}.app"
 
@@ -91,7 +91,7 @@ jobs:
             "${RUNNER_TEMP}/export/${APP_NAME}.app" \
             "dist/${APP_NAME}-${VERSION}.zip"
 
-      - name: Upload release asset
+      - name: Upload Release Asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
